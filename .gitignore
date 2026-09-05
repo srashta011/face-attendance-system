@@ -1,0 +1,10 @@
+dataset/
+models/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+attendance.db
+*.pkl
+.vscode/
+.idea/
