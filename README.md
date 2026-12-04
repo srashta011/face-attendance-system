@@ -1,40 +1,34 @@
-FaceTrack - Face Recognition Attendance System 👤
-🔴 Click here to view the Live Dashboard
+# FaceTrack - Face Recognition Attendance System 👤
+
+**🔴 [Click here to view the Live Dashboard](https://face-attendance-system-web.streamlit.app/)**
 
 A smart, automated attendance system that uses deep learning and computer vision to recognize faces, log attendance, and visualize data through an interactive dashboard.
 
 This project replaces traditional roll calls with a seamless, camera-based workflow, storing all data locally to ensure privacy.
 
-📌 Note on the Live Demo: The Streamlit Cloud link above showcases the interactive dashboard, attendance logs, and CSV export. Because cloud servers do not have access to a local webcam, the real-time face registration and recognition scripts must be run locally (see instructions below).
+> **📌 Note on the Live Demo:** The Streamlit Cloud link above showcases the **interactive dashboard, attendance logs, and CSV export**. Because cloud servers do not have access to a local webcam, the real-time face registration and recognition scripts must be run locally (see instructions below).
 
-🚀 Features
-Face Registration: Easily register new students/users using a webcam.
+## 🚀 Features
 
-Real-Time Recognition: High-accuracy face recognition powered by DeepFace.
+*   **Face Registration:** Easily register new students/users using a webcam.
+*   **Real-Time Recognition:** High-accuracy face recognition powered by DeepFace.
+*   **Automated Attendance:** Instantly marks attendance in the database upon recognition.
+*   **Interactive Dashboard:** A clean Streamlit UI to view attendance stats and records.
+*   **Data Export:** Export attendance reports directly to CSV.
+*   **100% Privacy:** All face images and data stay on your local machine (no external APIs used).
 
-Automated Attendance: Instantly marks attendance in the database upon recognition.
+## 🛠️ Tech Stack
 
-Interactive Dashboard: A clean Streamlit UI to view attendance stats and records.
+*   **Computer Vision:** OpenCV (Face Detection)
+*   **Deep Learning:** DeepFace (Face Recognition)
+*   **Frontend/Dashboard:** Streamlit
+*   **Database:** SQLite
+*   **Data Handling:** Pandas
+*   **Language:** Python 3.10
 
-Data Export: Export attendance reports directly to CSV.
+## 📂 Project Structure
 
-100% Privacy: All face images and data stay on your local machine (no external APIs used).
 
-🛠️ Tech Stack
-Computer Vision: OpenCV (Face Detection)
-
-Deep Learning: DeepFace (Face Recognition)
-
-Frontend/Dashboard: Streamlit
-
-Database: SQLite
-
-Data Handling: Pandas
-
-Language: Python 3.10
-
-📂 Project Structure
-text
 face-attendance-system/
 ├── app.py                  # Streamlit dashboard
 ├── database.py             # SQLite database operations
@@ -46,12 +40,10 @@ face-attendance-system/
 └── .gitignore              # Ignored files (including dataset/)
 ⚙️ Installation & Setup
 1. Clone the repository
-
 bash
 git clone https://github.com/srashta011/face-attendance-system.git
 cd face-attendance-system
 2. Create a virtual environment
-
 bash
 python -m venv venv
 # Windows:
@@ -59,7 +51,6 @@ venv\Scripts\activate
 # Mac/Linux:
 source venv/bin/activate
 3. Install dependencies
-
 bash
 pip install -r requirements.txt
 🎯 How to Use (Locally)
