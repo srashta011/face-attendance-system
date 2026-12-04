@@ -28,7 +28,7 @@ This project replaces traditional roll calls with a seamless, camera-based workf
 
 ## 📂 Project Structure
 
-
+```text
 face-attendance-system/
 ├── app.py                  # Streamlit dashboard
 ├── database.py             # SQLite database operations
@@ -38,6 +38,7 @@ face-attendance-system/
 ├── requirements.txt        # Project dependencies
 ├── README.md               # Documentation
 └── .gitignore              # Ignored files (including dataset/)
+
 ⚙️ Installation & Setup
 1. Clone the repository
 bash
