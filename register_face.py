@@ -1,5 +1,6 @@
 import cv2
 import os
+from database import AttendanceDB
 
 def capture_faces():
     name = input("Enter student name: ")
@@ -41,6 +42,18 @@ def capture_faces():
         elif key == ord('q'):
             break
     
+    cap.release()
+    cv2.destroyAllWindows()
+    print(f"Student {name} registered! {count} images saved.")
+
+    if count > 0:
+        db = AttendanceDB()
+        db.add_student(name, roll, None, None)  # ignored if roll already exists
+        db.close()
+
+
+if __name__ == "__main__":
+    capture_faces()
     cap.release()
     cv2.destroyAllWindows()
     print(f"Student {name} registered! {count} images saved.")
