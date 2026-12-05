@@ -32,6 +32,7 @@ face-attendance-system/
 ├── database.py          # SQLite database operations
 ├── register_face.py     # Captures face images
 ├── train_opencv.py      # Saves face pixel vectors
+├── delete_student.py    # Deletes a student's database records
 ├── recognize_opencv.py  # Real-time recognition
 ├── requirements.txt
 ├── .gitignore
