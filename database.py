@@ -66,7 +66,7 @@ class AttendanceDB:
     def get_attendance_today(self):
         today = datetime.now().date()
         self.cursor.execute('''
-            SELECT s.name, s.roll, a.time 
+            SELECT s.name, s.roll, time(a.time, 'localtime') 
             FROM attendance a
             JOIN students s ON a.student_id = s.id
             WHERE a.date = ?
