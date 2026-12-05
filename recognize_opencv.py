@@ -1,6 +1,17 @@
 import cv2
 import pickle
 import numpy as np
+from database import AttendanceDB
+
+def mark_by_roll(db, roll):
+    for student in db.get_all_students():
+        if student[2] == roll:
+            if db.mark_attendance(student[0]):
+                print(f"Attendance marked for roll {roll}")
+            else:
+                print(f"Roll {roll} is already marked today")
+            return
+    print(f"Roll {roll} is not in the database")
 
 def recognize_face():
     try:
@@ -23,6 +34,9 @@ def recognize_face():
     face_cascade = cv2.CascadeClassifier(
         cv2.data.haarcascades + 'haarcascade_frontalface_default.xml'
     )
+    
+    db = AttendanceDB()
+    handled = set()  # rolls already processed in this session
     
     while True:
         ret, frame = cap.read()
@@ -53,7 +67,10 @@ def recognize_face():
                 print(f"closest: {known_names[best_match]}  distance: {best_dist:.0f}")
             
             if best_match is not None and best_dist < 10000:
-                name = known_names[best_match].split('_')[0]
+                name, roll = known_names[best_match].rsplit('_', 1)
+                if roll not in handled:
+                    mark_by_roll(db, roll)
+                    handled.add(roll)
                 cv2.putText(frame, f"Hello {name}!", (x, y-10), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
                 cv2.rectangle(frame, (x, y), (x+w, y+h), (0, 255, 0), 2)
             else:
@@ -66,6 +83,7 @@ def recognize_face():
             break
     
     cap.release()
+    db.close()
     cv2.destroyAllWindows()
     print("Attendance session ended.")
 
