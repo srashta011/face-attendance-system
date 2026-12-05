@@ -1,89 +1,117 @@
-# FaceTrack – Face Recognition Attendance Prototype
+# FaceTrack: Face Recognition Attendance System 👤
 
-**[Live dashboard](https://face-attendance-system-web.streamlit.app/)**
+**🔴 [Click here to view the Live Dashboard](https://face-attendance-system-web.streamlit.app/)**
 
-A classical computer vision prototype that detects faces with OpenCV's Haar Cascade and recognises them by comparing grayscale pixel values using Euclidean distance. It includes a Streamlit dashboard backed by SQLite.
+A classical computer vision attendance prototype that captures faces from a webcam, recognises registered students and records their attendance in SQLite, with a Streamlit dashboard for viewing records.
 
-> **Status:** Face recognition and the dashboard currently work separately. Recognition results are not yet saved as attendance.
+> **📌 Note:** Webcam capture, recognition and attendance marking run locally. The hosted dashboard does not use a webcam or receive your local records.
 
-## Features
+## 🏗️ Architecture & Workflow
 
-**Face recognition (local scripts)**
-- Captures up to 20 webcam images per person
-- Detects faces using Haar Cascade
-- Shows the matched name or "Unknown" on screen
+1. **Registration:** OpenCV captures up to 20 images and saves the student in SQLite.
+2. **Detection:** A Haar Cascade locates the face.
+3. **Processing:** The face is converted to grayscale, resized to 100×100 and flattened into a vector.
+4. **Recognition:** The closest stored vector is found using Euclidean distance with a threshold.
+5. **Attendance:** A recognised student is marked present once per day.
+6. **Presentation:** A Streamlit dashboard shows students, today's records and charts.
 
-**Dashboard**
-- Registers student details in SQLite
-- Lists students and today's attendance records
-- Filters records by student
-- Exports today's records to CSV
-- Shows summary metrics and charts
+## 🛠️ Tech Stack
 
-## Tech Stack
+* **Language:** Python 3.10
+* **Computer Vision:** OpenCV (Haar Cascade)
+* **Matching:** NumPy (Euclidean distance on pixel values)
+* **Database:** SQLite
+* **Data Handling:** Pandas
+* **Frontend:** Streamlit
 
-Python, OpenCV, NumPy, SQLite, Streamlit, Pandas
-
-## Project Structure
+## 📂 Project Structure
 
 ```text
 face-attendance-system/
-├── app.py               # Streamlit dashboard
-├── database.py          # SQLite database operations
-├── register_face.py     # Captures face images
-├── train_opencv.py      # Saves face pixel vectors
-├── delete_student.py    # Deletes a student's database records
-├── recognize_opencv.py  # Real-time recognition
-├── requirements.txt
-├── .gitignore
+├── app.py                # Streamlit dashboard
+├── database.py           # SQLite operations
+├── register_face.py      # Captures faces and registers students
+├── train_opencv.py       # Builds models/encodings.pkl
+├── recognize_opencv.py   # Recognises faces and marks attendance
+├── delete_student.py     # Deletes a student's database records
+├── requirements.txt      # Project dependencies
+├── .gitignore            # Excludes face data and database
 ├── LICENSE
 └── README.md
 ```
 
-## Setup
+## ⚙️ Installation & Setup
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/srashta011/face-attendance-system.git
 cd face-attendance-system
+```
+
+### 2. Create a virtual environment
+
+```bash
 python -m venv venv
-venv\Scripts\activate          # Windows
-# source venv/bin/activate     # Mac/Linux
+# Windows:
+venv\Scripts\activate
+# Mac/Linux:
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
 pip install -r requirements.txt
 pip install streamlit "opencv-python<5"
 ```
 
-## Usage
+## 🎯 How to Run
+
+**Step 1: Register a student** (press `s` to capture each image; avoid `_` in the roll number)
 
 ```bash
-python register_face.py       # 1. Press 's' to capture each image
-python train_opencv.py        # 2. Build models/encodings.pkl
-python recognize_opencv.py    # 3. Recognise faces; press 'q' to quit
-streamlit run app.py          # Dashboard
+python register_face.py
 ```
 
-## How Recognition Works
+**Step 2: Build the face encodings**
 
-Each detected face is converted to grayscale, resized to 100×100 and flattened into 10,000 values. A live face is matched to the stored vector with the smallest Euclidean distance, subject to a threshold. No deep learning is used.
+```bash
+python train_opencv.py
+```
 
-## Privacy
+**Step 3: Recognise faces and mark attendance** (press `q` to quit)
 
-When run locally, face images and pixel data are stored on your computer and are not sent to external services. They are not encrypted. The webcam scripts do not run on the hosted dashboard.
+```bash
+python recognize_opencv.py
+```
 
-## Limitations
+**Step 4: Launch the dashboard**
 
-- Recognition is not connected to attendance recording
-- The matching threshold and accuracy have not been evaluated
-- Raw-pixel matching is sensitive to lighting and pose
-- No liveness detection
-- The date filter does not yet change the results
+```bash
+streamlit run app.py
+```
 
-## Future Improvements
+**Optional: Delete a student's database records**
 
-- Save recognised students' attendance to the database
-- Add in-browser camera capture
-- Evaluate accuracy and tune the threshold
-- Compare with face embedding models
+```bash
+python delete_student.py
+```
 
-## License
+Face images in `dataset/` and encodings in `models/` must be removed separately.
 
-MIT
+## 🔒 Privacy
+
+When run locally, face data stays on your computer and is not sent to external services. It is not encrypted.
+
+
+## 🚀 Future Improvements
+
+* Tune the threshold using test data
+* Require several consecutive matches
+* Add in-app camera capture
+* Compare with face embedding models
+
+## 📄 License
+
+This project is licensed under the MIT License.
