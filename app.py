@@ -700,8 +700,8 @@ try:
             st.write("")
             load_clicked = st.button("Generate Report", key="gen_report_btn")
 
-  if True:
-     data = db.get_attendance_by_date(selected_date)
+          if load_clicked:
+            data = db.get_attendance_by_date(selected_date)
             if data:
                 df = pd.DataFrame(data, columns=["Name", "Roll Number", "Time"])
                 if filter_student != "All":
