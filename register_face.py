@@ -54,9 +54,3 @@ def capture_faces():
 
 if __name__ == "__main__":
     capture_faces()
-    cap.release()
-    cv2.destroyAllWindows()
-    print(f"Student {name} registered! {count} images saved.")
-
-if __name__ == "__main__":
-    capture_faces()
