@@ -1,95 +1,88 @@
-# FaceTrack – Face Recognition Attendance System 👤
+# FaceTrack – Face Recognition Attendance Prototype
 
-**🔴 [Click here to view the Live Dashboard](https://face-attendance-system-web.streamlit.app/)**
+**[Live dashboard](https://face-attendance-system-web.streamlit.app/)**
 
-A smart attendance system that uses OpenCV's Haar Cascade classifier for face detection and pixel-vector distance matching for face recognition. It recognizes known and unknown faces in real time from a webcam feed, displaying the identified person on screen. The project is designed around local-only processing: all face images and stored encodings remain on the local machine, with no external APIs used.
+A classical computer vision prototype that detects faces with OpenCV's Haar Cascade and recognises them by comparing grayscale pixel values using Euclidean distance. It includes a Streamlit dashboard backed by SQLite.
 
-This project replaces traditional roll calls with a camera-based recognition workflow, storing all biometric data locally to ensure privacy.
+> **Status:** Face recognition and the dashboard currently work separately. Recognition results are not yet saved as attendance.
 
-> **📌 Note on the Live Demo:** The Streamlit Cloud link above showcases the interactive dashboard. Because cloud servers do not have access to a local webcam, the real-time face registration and recognition scripts must be run locally (see instructions below).
+## Features
 
-## 🚀 Features
+**Face recognition (local scripts)**
+- Captures up to 20 webcam images per person
+- Detects faces using Haar Cascade
+- Shows the matched name or "Unknown" on screen
 
-- **Face Registration:** Register new students/users using a webcam; 20 images are captured per person.
-- **Real-Time Recognition:** Face detection via Haar Cascade, with identity matching using Euclidean distance against stored face encodings, and a distance threshold to distinguish known from unknown faces.
-- **On-Screen Identification:** Recognized faces are labelled with the person's name; unknown faces are labelled "Unknown".
-- **Interactive Dashboard:** A Streamlit UI for viewing registered users and exporting data to CSV.
-- **Data Export:** Export records directly to CSV.
-- **100% Local Processing:** All face images and encodings stay on your local machine; no external APIs are used.
+**Dashboard**
+- Registers student details in SQLite
+- Lists students and today's attendance records
+- Filters records by student
+- Exports today's records to CSV
+- Shows summary metrics and charts
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-- **Computer Vision:** OpenCV (Haar Cascade face detection)
-- **Recognition:** Pixel-vector comparison using NumPy (Euclidean distance)
-- **Frontend/Dashboard:** Streamlit
-- **Data Handling:** Pandas
-- **Language:** Python 3.10
+Python, OpenCV, NumPy, SQLite, Streamlit, Pandas
 
-## 📂 Project Structure
+## Project Structure
+
+```text
 face-attendance-system/
-├── app.py # Streamlit dashboard
-├── register_face.py # Script to capture and register new faces
-├── train_opencv.py # Model training script (builds encodings.pkl)
-├── recognize_opencv.py # Real-time recognition script
-├── requirements.txt # Project dependencies
-├── README.md # Documentation
-└── .gitignore # Ignored files (including dataset/)
+├── app.py               # Streamlit dashboard
+├── database.py          # SQLite database operations
+├── register_face.py     # Captures face images
+├── train_opencv.py      # Saves face pixel vectors
+├── recognize_opencv.py  # Real-time recognition
+├── requirements.txt
+├── .gitignore
+├── LICENSE
+└── README.md
+```
 
-text
-
-## ⚙️ Installation & Setup
-
-### 1. Clone the repository
+## Setup
 
 ```bash
 git clone https://github.com/srashta011/face-attendance-system.git
 cd face-attendance-system
-2. Create a virtual environment
-bash
 python -m venv venv
-# Windows:
-venv\Scripts\activate
-# Mac/Linux:
-source venv/bin/activate
-3. Install dependencies
-bash
+venv\Scripts\activate          # Windows
+# source venv/bin/activate     # Mac/Linux
 pip install -r requirements.txt
-🎯 How to Use (Locally)
-Step 1: Register a Student
-Run this script to capture face images using your webcam (20 images are saved to dataset/<name>_<roll>/).
+pip install streamlit "opencv-python<5"
+```
 
-bash
-python register_face.py
-Step 2: Train the Model
-This detects faces with Haar Cascade, resizes each face ROI to 100×100, flattens it into a feature vector, and saves all vectors + names to models/encodings.pkl.
+## Usage
 
-bash
-python train_opencv.py
-Step 3: Run Recognition
-Start the real-time recognition script. Faces are detected via Haar Cascade and matched to the stored encodings using Euclidean distance, with a distance threshold for known/unknown classification. Recognized identities are displayed on screen.
+```bash
+python register_face.py       # 1. Press 's' to capture each image
+python train_opencv.py        # 2. Build models/encodings.pkl
+python recognize_opencv.py    # 3. Recognise faces; press 'q' to quit
+streamlit run app.py          # Dashboard
+```
 
-bash
-python recognize_opencv.py
-Step 4: View the Dashboard
-Launch the Streamlit dashboard to view registered users and export data to CSV.
+## How Recognition Works
 
-bash
-streamlit run app.py
-🔒 Privacy & Security
-All face images are stored locally in the dataset/ folder.
+Each detected face is converted to grayscale, resized to 100×100 and flattened into 10,000 values. A live face is matched to the stored vector with the smallest Euclidean distance, subject to a threshold. No deep learning is used.
 
-The dataset/ folder is excluded from Git via .gitignore to protect user privacy.
+## Privacy
 
-No biometric data is ever sent to an external server.
+When run locally, face images and pixel data are stored on your computer and are not sent to external services. They are not encrypted. The webcam scripts do not run on the hosted dashboard.
 
-🚀 Future Improvements
-Persist recognition results to a local SQLite database and display attendance records in the dashboard.
+## Limitations
 
-Replace pixel-distance matching with a deep-learning embedding model (e.g., FaceNet/ArcFace) for higher accuracy.
+- Recognition is not connected to attendance recording
+- The matching threshold and accuracy have not been evaluated
+- Raw-pixel matching is sensitive to lighting and pose
+- No liveness detection
+- The date filter does not yet change the results
 
-Implement liveness detection to prevent photo spoofing.
+## Future Improvements
 
-Add multi-camera support for larger classrooms/offices.
+- Save recognised students' attendance to the database
+- Add in-browser camera capture
+- Evaluate accuracy and tune the threshold
+- Compare with face embedding models
 
-📄 License
-This project is licensed under the MIT License.
+## License
+
+MIT
