@@ -41,10 +41,16 @@ def recognize_face():
             best_dist = float('inf')
             
             for i, known in enumerate(known_encodings):
-                dist = np.linalg.norm(features - known)
+                # Convert before subtracting so negative values don't wrap around
+                diff = features.astype(np.float32) - known.astype(np.float32)
+                dist = np.linalg.norm(diff)
                 if dist < best_dist:
                     best_dist = dist
                     best_match = i
+            
+            # Temporary: used to choose a threshold
+            if best_match is not None:
+                print(f"closest: {known_names[best_match]}  distance: {best_dist:.0f}")
             
             if best_match is not None and best_dist < 10000:
                 name = known_names[best_match].split('_')[0]
