@@ -1,8 +1,8 @@
-# FaceTrack - Face Recognition Attendance System 👤
+# FaceTrack – Face Recognition Attendance System 👤
 
 **🔴 [Click here to view the Live Dashboard](https://face-attendance-system-web.streamlit.app/)**
 
-A smart, automated attendance system that uses deep learning and computer vision to recognize faces, log attendance, and visualize data through an interactive dashboard.
+A smart, automated attendance system that uses **OpenCV's Haar Cascade classifier** for face detection and **pixel-vector distance matching** for face recognition. It logs attendance to a local SQLite database and visualizes records through an interactive Streamlit dashboard.
 
 This project replaces traditional roll calls with a seamless, camera-based workflow, storing all data locally to ensure privacy.
 
@@ -10,21 +10,21 @@ This project replaces traditional roll calls with a seamless, camera-based workf
 
 ## 🚀 Features
 
-*   **Face Registration:** Easily register new students/users using a webcam.
-*   **Real-Time Recognition:** High-accuracy face recognition powered by DeepFace.
-*   **Automated Attendance:** Instantly marks attendance in the database upon recognition.
-*   **Interactive Dashboard:** A clean Streamlit UI to view attendance stats and records.
-*   **Data Export:** Export attendance reports directly to CSV.
-*   **100% Privacy:** All face images and data stay on your local machine (no external APIs used).
+- **Face Registration:** Easily register new students/users using a webcam.
+- **Real-Time Recognition:** Face detection via Haar Cascade, with identity matching using Euclidean distance against stored face encodings.
+- **Automated Attendance:** Instantly marks attendance in the database upon recognition.
+- **Interactive Dashboard:** A clean Streamlit UI to view attendance stats and records.
+- **Data Export:** Export attendance reports directly to CSV.
+- **100% Privacy:** All face images and data stay on your local machine (no external APIs used).
 
 ## 🛠️ Tech Stack
 
-*   **Computer Vision:** OpenCV (Face Detection)
-*   **Deep Learning:** DeepFace (Face Recognition)
-*   **Frontend/Dashboard:** Streamlit
-*   **Database:** SQLite
-*   **Data Handling:** Pandas
-*   **Language:** Python 3.10
+- **Computer Vision:** OpenCV (Haar Cascade face detection)
+- **Recognition:** Pixel-vector comparison using NumPy (Euclidean distance)
+- **Frontend/Dashboard:** Streamlit
+- **Database:** SQLite
+- **Data Handling:** Pandas
+- **Language:** Python 3.10
 
 ## 📂 Project Structure
 
@@ -33,18 +33,19 @@ face-attendance-system/
 ├── app.py                  # Streamlit dashboard
 ├── database.py             # SQLite database operations
 ├── register_face.py        # Script to capture and register new faces
-├── train_opencv.py         # Model training script
+├── train_opencv.py         # Model training script (builds encodings.pkl)
 ├── recognize_opencv.py     # Real-time attendance marking script
 ├── requirements.txt        # Project dependencies
 ├── README.md               # Documentation
 └── .gitignore              # Ignored files (including dataset/)
-
 ⚙️ Installation & Setup
 1. Clone the repository
+
 bash
 git clone https://github.com/srashta011/face-attendance-system.git
 cd face-attendance-system
 2. Create a virtual environment
+
 bash
 python -m venv venv
 # Windows:
@@ -52,6 +53,7 @@ venv\Scripts\activate
 # Mac/Linux:
 source venv/bin/activate
 3. Install dependencies
+
 bash
 pip install -r requirements.txt
 🎯 How to Use (Locally)
@@ -61,12 +63,12 @@ Run this script to capture face images using your webcam.
 bash
 python register_face.py
 Step 2: Train the Model
-Train the recognition model on the newly captured images.
+Train the recognition model on the newly captured images. This detects faces with Haar Cascade, resizes each face ROI to 100×100, flattens it into a feature vector, and saves all vectors + names to models/encodings.pkl.
 
 bash
 python train_opencv.py
 Step 3: Mark Attendance
-Start the real-time recognition script. As faces are detected, attendance will be automatically logged.
+Start the real-time recognition script. Faces are detected via Haar Cascade, matched to the stored encodings using Euclidean distance (with a distance threshold for known/unknown classification), and attendance is automatically logged.
 
 bash
 python recognize_opencv.py
@@ -83,6 +85,8 @@ The dataset/ folder is excluded from Git via .gitignore to protect user privacy.
 No biometric data is ever sent to an external server.
 
 🚀 Future Improvements
+Replace pixel-distance matching with a deep-learning embedding model (e.g., FaceNet/ArcFace) for higher accuracy.
+
 Implement liveness detection to prevent photo spoofing.
 
 Add multi-camera support for larger classrooms/offices.
