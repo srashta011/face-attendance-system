@@ -63,14 +63,15 @@ class AttendanceDB:
         except sqlite3.IntegrityError:
             return False
     
-   def get_attendance_by_date(self, date):
-    self.cursor.execute('''
-        SELECT s.name, s.roll, time(a.time, 'localtime')
-        FROM attendance a
-        JOIN students s ON a.student_id = s.id
-        WHERE a.date = ?
-    ''', (str(date),))
-    return self.cursor.fetchall()
+    def get_attendance_today(self):
+        today = datetime.now().date()
+        self.cursor.execute('''
+            SELECT s.name, s.roll, time(a.time, 'localtime') 
+            FROM attendance a
+            JOIN students s ON a.student_id = s.id
+            WHERE a.date = ?
+        ''', (today,))
+        return self.cursor.fetchall()
     
     def close(self):
         self.conn.close()
